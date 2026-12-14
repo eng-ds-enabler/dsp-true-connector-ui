@@ -1,7 +1,7 @@
 services:
 ### Instance A
   connector-a:
-    image: ghcr.io/engineering-research-and-development/dsp-true-connector:latest
+    image: ghcr.io/eng-ds-enabler/dsp-true-connector:latest
     deploy:
       resources:
         limits:
@@ -35,7 +35,7 @@ services:
       - tc_a_log:/var/log/tc
   
   ui-a:
-    image: ghcr.io/engineering-research-and-development/dsp-true-connector-ui:latest
+    image: ghcr.io/eng-ds-enabler/dsp-true-connector-ui:latest
     container_name: ui-a
     networks:
       - network-a
@@ -70,7 +70,7 @@ services:
 ### instance b
 
   connector-b:
-    image: ghcr.io/engineering-research-and-development/dsp-true-connector:latest
+    image: ghcr.io/eng-ds-enabler/dsp-true-connector:latest
     deploy:
       resources:
         limits:
@@ -104,7 +104,7 @@ services:
       - tc_b_log:/var/log/tc
 
   ui-b:
-    image: ghcr.io/engineering-research-and-development/dsp-true-connector-ui:latest
+    image: ghcr.io/eng-ds-enabler/dsp-true-connector-ui:latest
     container_name: ui-b
     networks:
       - network-b

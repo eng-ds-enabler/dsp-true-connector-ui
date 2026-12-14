@@ -98,7 +98,7 @@ The system utilizes isolated network segments for enhanced security:
 
 **Connector A Service**
 
-- **Image**: `ghcr.io/engineering-research-and-development/dsp-true-connector:latest`
+- **Image**: `ghcr.io/eng-ds-enabler/dsp-true-connector:latest`
 - **Port Mapping**:
   - HTTP API: `8080:8080`
 - **Resource Allocation**:
@@ -108,7 +108,7 @@ The system utilizes isolated network segments for enhanced security:
 
 **UI A Interface**
 
-- **Image**: `ghcr.io/engineering-research-and-development/dsp-true-connector-ui:latest`
+- **Image**: `ghcr.io/eng-ds-enabler/dsp-true-connector-ui:latest`
 - **Port Mapping**: `4200:80`
 - **Features**: Custom nginx configuration with SSL support
 
@@ -122,7 +122,7 @@ The system utilizes isolated network segments for enhanced security:
 
 **Connector B Service**
 
-- **Image**: `ghcr.io/engineering-research-and-development/dsp-true-connector:latest`
+- **Image**: `ghcr.io/eng-ds-enabler/dsp-true-connector:latest`
 - **Port Mapping**:
   - HTTP API: `8090:8080`
 - **Resource Allocation**:
@@ -132,7 +132,7 @@ The system utilizes isolated network segments for enhanced security:
 
 **UI B Interface**
 
-- **Image**: `ghcr.io/engineering-research-and-development/dsp-true-connector-ui:latest`
+- **Image**: `ghcr.io/eng-ds-enabler/dsp-true-connector-ui:latest`
 - **Port Mapping**: `4300:80`
 - **Features**: Custom nginx configuration with SSL support
 
