@@ -1,11 +1,11 @@
 # DSP TRUE Connector UI Application
 
-[![Release](https://img.shields.io/github/v/release/Engineering-Research-and-Development/dsp-true-connector-ui?color=brightgreen)](https://github.com/Engineering-Research-and-Development/dsp-true-connector-ui/releases)
+[![Release](https://img.shields.io/github/v/release/eng-ds-enabler/dsp-true-connector-ui?color=brightgreen)](https://github.com/eng-ds-enabler/dsp-true-connector-ui/releases)
 <a href="https://eclipse-dataspace-protocol-base.github.io/DataspaceProtocol/2025-1/"><img alt="Dataspace protocol" src="https://img.shields.io/badge/Dataspace%20protocol-2025--1-blue" /></a>
-[![License: AGPL](https://img.shields.io/github/license/Engineering-Research-and-Development/true-connector-execution_core_container.svg?color=red)](https://opensource.org/licenses/AGPL-3.0)
+[![License: AGPL](https://img.shields.io/github/license/eng-ds-enabler/true-connector-execution_core_container.svg?color=red)](https://opensource.org/licenses/AGPL-3.0)
 <br/>
 
-![](https://github.com/Engineering-Research-and-Development/true-connector/raw/main/doc/TRUE_Connector_Logo.png?raw=true)
+![](https://github.com/eng-ds-enabler/true-connector/raw/main/doc/TRUE_Connector_Logo.png?raw=true)
 
 </br></br>
 
@@ -65,7 +65,7 @@ For information on how to start connector with all modules, go to [user manual](
 1. **Clone the repository:**
 
    ```
-   git clone https://github.com/Engineering-Research-and-Development/dsp-true-connector-ui.git
+   git clone https://github.com/eng-ds-enabler/dsp-true-connector-ui.git
    cd dsp-true-connector-ui
    ```
 
@@ -254,7 +254,7 @@ We welcome contributions to the DSP TRUE Connector UI application. To contribute
 1. **Fork the repository:**
 
    ```sh
-   git fork https://github.com/Engineering-Research-and-Development/dsp-true-connector-ui.git
+   git fork https://github.com/eng-ds-enabler/dsp-true-connector-ui.git
    ```
 
 2. **Create a feature branch:**
