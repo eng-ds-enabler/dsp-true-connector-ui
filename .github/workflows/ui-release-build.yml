@@ -20,7 +20,7 @@ jobs:
 
     env:
       REGISTRY: ghcr.io
-      IMAGE_NAME: engineering-research-and-development/dsp-true-connector-ui
+      IMAGE_NAME: eng-ds-enabler/dsp-true-connector-ui
       GITHUB_USERNAME: ${{ github.actor }}
       TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

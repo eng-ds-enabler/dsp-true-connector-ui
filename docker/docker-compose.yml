@@ -1,7 +1,7 @@
 services:
 ### Instance A
   connector-a:
-    image: ghcr.io/engineering-research-and-development/dsp-true-connector:latest
+    image: ghcr.io/eng-ds-enabler/dsp-true-connector:latest
     deploy:
       resources:
         limits:
@@ -35,7 +35,7 @@ services:
       - tc_a_log:/var/log/tc
   
   ui-a:
-    image: ghcr.io/engineering-research-and-development/dsp-true-connector-ui:latest
+    image: ghcr.io/eng-ds-enabler/dsp-true-connector-ui:latest
     container_name: ui-a
     networks:
       - network-a
@@ -44,6 +44,10 @@ services:
       - "4222:443"  # HTTPS
     environment:
       - TC_ROOT_API_URL=${CONNECTOR_A_TC_ROOT_API_URL}
+      - AUTH_PROVIDER=${CONNECTOR_A_AUTH_PROVIDER:-INTERNAL}
+      - KEYCLOAK_URL=${CONNECTOR_A_KEYCLOAK_URL:-}
+      - KEYCLOAK_CLIENT_ID=${CONNECTOR_A_KEYCLOAK_CLIENT_ID:-}
+      - KEYCLOAK_ADMIN_REALM=${CONNECTOR_A_KEYCLOAK_ADMIN_REALM:-}
       - PROJECT_LABEL=${CONNECTOR_A_PROJECT_LABEL:-}
     depends_on:
       - connector-a
@@ -66,7 +70,7 @@ services:
 ### instance b
 
   connector-b:
-    image: ghcr.io/engineering-research-and-development/dsp-true-connector:latest
+    image: ghcr.io/eng-ds-enabler/dsp-true-connector:latest
     deploy:
       resources:
         limits:
@@ -100,7 +104,7 @@ services:
       - tc_b_log:/var/log/tc
 
   ui-b:
-    image: ghcr.io/engineering-research-and-development/dsp-true-connector-ui:latest
+    image: ghcr.io/eng-ds-enabler/dsp-true-connector-ui:latest
     container_name: ui-b
     networks:
       - network-b
@@ -109,6 +113,10 @@ services:
       - "4333:443" # HTTPS
     environment:
       - TC_ROOT_API_URL=${CONNECTOR_B_TC_ROOT_API_URL}
+      - AUTH_PROVIDER=${CONNECTOR_B_AUTH_PROVIDER:-INTERNAL}
+      - KEYCLOAK_URL=${CONNECTOR_B_KEYCLOAK_URL:-}
+      - KEYCLOAK_CLIENT_ID=${CONNECTOR_B_KEYCLOAK_CLIENT_ID:-}
+      - KEYCLOAK_ADMIN_REALM=${CONNECTOR_B_KEYCLOAK_ADMIN_REALM:-}
       - PROJECT_LABEL=${CONNECTOR_B_PROJECT_LABEL:-}
     depends_on:
       - connector-b

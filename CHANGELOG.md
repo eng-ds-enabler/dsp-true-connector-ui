@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+# [0.7.6] - 14-12-2026
+
+### Changed
+Updated repository and container image references to eng-ds-enabler following the repository transfer.
+
+# [0.7.5] - 25-11-2026
+
+### Added
+- Optional Keycloak tenant and super-admin sign-in using Authorization Code with PKCE S256, while preserving explicitly configured INTERNAL login.
+
 # [0.7.4] - 20-10-2026
 
 ### Added
