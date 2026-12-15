@@ -1,7 +1,7 @@
 import { publicTenantApiUrl } from './environment-urls';
 
 export const environment = {
-  APP_VERSION: '0.7.5',
+  APP_VERSION: '0.7.6-dev',
   COMPANY_LOGO_PRESENT: 'true',
   PROJECT_LOGO_PRESENT: 'false',
   PROJECT_LABEL: '',
