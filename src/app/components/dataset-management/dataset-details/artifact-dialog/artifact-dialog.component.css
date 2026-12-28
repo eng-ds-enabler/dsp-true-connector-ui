@@ -41,16 +41,7 @@ mat-dialog-content {
   padding: 28px;
 }
 
-.full-width {
-  width: 100%;
-}
-
-.half-width {
-  width: 48%;
-  margin-right: 2%;
-}
-
-.tab-content {
+.upload-content {
   padding: 20px 0;
 }
 
@@ -124,19 +115,6 @@ mat-dialog-content {
 
 .selected-file-info mat-icon {
   margin-right: 10px;
-}
-
-.auth-section {
-  margin-top: 20px;
-}
-
-.basic-auth {
-  display: flex;
-  gap: 15px;
-}
-
-.error-hint {
-  color: #f44336 !important;
 }
 
 /* Dialog Actions */

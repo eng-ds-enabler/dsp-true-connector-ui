@@ -159,41 +159,6 @@ describe('DatasetService', () => {
       expect(snackbarService.openSnackBar).toHaveBeenCalled(); // Basic check
     });
 
-    it('should create a dataset successfully (with externalURL and authorization)', () => {
-      const externalURL = 'http://example.com/data';
-      const authorization = 'Bearer token123';
-      const mockResponse: GenericApiResponse<Dataset> = {
-        success: true,
-        message: 'Saved dataset with URL',
-        data: mockDataset,
-        timestamp: '...',
-      };
-
-      service
-        .createDataset(mockDataset, undefined, externalURL, authorization)
-        .subscribe((response) => {
-          expect(response).toEqual(mockDataset);
-        });
-
-      const req = httpMock.expectOne(datasetApiUrl);
-      expect(req.request.method).toBe('POST');
-      expect(req.request.body).toBeInstanceOf(FormData);
-      const formData = req.request.body as FormData;
-
-      // Check dataset part
-      expect(JSON.parse(formData.get('dataset') as string)).toEqual(
-        mockDataset
-      );
-
-      // Check URL and Auth parts
-      expect(formData.get('url')).toBe(externalURL);
-      expect(formData.get('authorization')).toBe(authorization);
-      expect(formData.has('file')).toBeFalse();
-
-      req.flush(mockResponse);
-      expect(snackbarService.openSnackBar).toHaveBeenCalled(); // Basic check
-    });
-
     it('should handle error when creating dataset fails', () => {
       const errorResponse: GenericApiResponse<Dataset> = {
         // Error structure from API
@@ -444,44 +409,6 @@ describe('DatasetService', () => {
 
       expect(formData.has('url')).toBeFalse();
       expect(formData.has('authorization')).toBeFalse();
-
-      req.flush(mockResponse);
-      expect(snackbarService.openSnackBar).toHaveBeenCalled(); // Basic check
-    });
-
-    it('should update a dataset successfully (with externalURL)', () => {
-      const datasetId = mockDataset['@id'] ?? 'test-dataset-id';
-      const updatedDataset = { ...mockDataset, title: 'Updated Title URL' };
-      const externalURL = 'http://example.com/new_data';
-      const mockResponse: GenericApiResponse<Dataset> = {
-        success: true,
-        message: 'Updated dataset with URL',
-        data: updatedDataset,
-        timestamp: '...',
-      };
-
-      // Note: Providing undefined for the file argument
-      service
-        .updateDataset(datasetId, updatedDataset, undefined, externalURL)
-        .subscribe((response) => {
-          expect(response).toEqual(updatedDataset);
-        });
-
-      const req = httpMock.expectOne(`${datasetApiUrl}/${datasetId}`);
-      expect(req.request.method).toBe('PUT');
-      expect(req.request.body).toBeInstanceOf(FormData);
-      const formData = req.request.body as FormData;
-
-      // Check dataset part
-      expect(JSON.parse(formData.get('dataset') as string)).toEqual(
-        updatedDataset
-      );
-
-      // Check URL part
-      expect(formData.get('url')).toBe(externalURL);
-      // Check Auth part (should not be present if not provided)
-      expect(formData.has('authorization')).toBeFalse();
-      expect(formData.has('file')).toBeFalse();
 
       req.flush(mockResponse);
       expect(snackbarService.openSnackBar).toHaveBeenCalled(); // Basic check

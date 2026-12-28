@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+# [Unreleased]
+
+### Removed
+
+- External URL dataset artifacts and their authorization options; datasets now use file uploads only.
+
 # [0.7.6] - 14-12-2026
 
 ### Changed

@@ -346,63 +346,6 @@ export const MOCK_FILE_ARTIFACT: Artifact = {
   lastModifiedBy: 'test@test.com',
   lastModifiedDate: new Date().toISOString(),
   version: 1,
-  authorization: undefined, // Explicitly undefined for file artifacts
-};
-
-export const MOCK_EXTERNAL_ARTIFACT_NO_AUTH: Artifact = {
-  id: 'artifact-ext-1',
-  artifactType: 'EXTERNAL',
-  value: 'http://example.com/data.csv', // URL stored in value
-  filename: 'data.csv', // Optional filename info
-  contentType: 'text/csv',
-  authorization: undefined, // No authorization
-  createdBy: 'test@test.com',
-  created: new Date().toISOString(),
-  lastModifiedBy: 'test@test.com',
-  lastModifiedDate: new Date().toISOString(),
-  version: 1,
-};
-
-export const MOCK_EXTERNAL_ARTIFACT_BASIC_AUTH: Artifact = {
-  id: 'artifact-ext-2',
-  artifactType: 'EXTERNAL',
-  value: 'http://example.com/secure/data.json',
-  filename: 'data.json',
-  contentType: 'application/json',
-  authorization: 'Basic dXNlcjpwYXNz', // base64 for "user:pass"
-  createdBy: 'test@test.com',
-  created: new Date().toISOString(),
-  lastModifiedBy: 'test@test.com',
-  lastModifiedDate: new Date().toISOString(),
-  version: 1,
-};
-
-export const MOCK_EXTERNAL_ARTIFACT_BEARER_AUTH: Artifact = {
-  id: 'artifact-ext-3',
-  artifactType: 'EXTERNAL',
-  value: 'http://example.com/api/resource',
-  filename: 'resource',
-  contentType: 'application/json',
-  authorization: 'Bearer mytoken123',
-  createdBy: 'test@test.com',
-  created: new Date().toISOString(),
-  lastModifiedBy: 'test@test.com',
-  lastModifiedDate: new Date().toISOString(),
-  version: 1,
-};
-
-export const MOCK_EXTERNAL_ARTIFACT_OTHER_AUTH: Artifact = {
-  id: 'artifact-ext-4',
-  artifactType: 'EXTERNAL',
-  value: 'http://example.com/api/other',
-  filename: 'other',
-  contentType: 'application/xml',
-  authorization: 'CustomApiKey abcdef12345', // Doesn't start with Basic/Bearer
-  createdBy: 'test@test.com',
-  created: new Date().toISOString(),
-  lastModifiedBy: 'test@test.com',
-  lastModifiedDate: new Date().toISOString(),
-  version: 1,
 };
 
 // --- Application Property Mocks ---

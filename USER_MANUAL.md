@@ -544,26 +544,14 @@ Dataset Management provides complete control over data assets within your catalo
 
 ### Artifact Management
 
-Datasets can be associated with artifacts through two primary methods:
+Datasets can be associated with an uploaded file artifact.
 
 **File Upload Artifacts:**
 ![Artifact add](/screenshots/artifact_add_file.png)
 
 <p align="center">File Artifact Upload Interface</p>
 
-**External URL Artifacts:**
-![Artifact add](/screenshots/artifact_add_external.png)
-
-<p align="center">External Artifact Configuration</p>
-
-**Artifact Configuration Options:**
-
-- **File Upload**: Direct file upload to system storage
-- **External URL**: Reference to external data sources
-- **Authorization Methods**:
-  - None: Public access
-  - Basic Authentication: Username/password credentials
-  - Bearer Token: Token-based authentication
+Artifacts are uploaded as files to S3 storage.
 
 **Dataset Modification:**
 ![Dataset add](/screenshots/dataset_edit.png)
