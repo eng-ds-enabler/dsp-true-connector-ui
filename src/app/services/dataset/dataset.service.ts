@@ -29,28 +29,15 @@ export class DatasetService {
   /**
    * Create a new dataset with mandatory artifact
    * @param dataset Dataset object
-   * @param file Optional file to upload (required if externalURL not provided)
-   * @param externalURL Optional external URL (required if file not provided)
-   * @param authorization Optional authorization for external URL
+   * @param file Optional file to upload
    * @returns Observable<Dataset>
    */
-  createDataset(
-    dataset: Dataset,
-    file?: File,
-    externalURL?: string,
-    authorization?: string
-  ): Observable<Dataset> {
+  createDataset(dataset: Dataset, file?: File): Observable<Dataset> {
     const formData = new FormData();
     formData.append('dataset', JSON.stringify(dataset));
 
-    // Add file or external URL if provided
     if (file) {
       formData.append('file', file);
-    } else if (externalURL) {
-      formData.append('url', externalURL);
-      if (authorization) {
-        formData.append('authorization', authorization);
-      }
     }
 
     return this.http
@@ -121,28 +108,14 @@ export class DatasetService {
    * @param id Dataset ID
    * @param dataset Dataset object with updated data
    * @param file Optional new file to upload
-   * @param externalURL Optional new external URL
-   * @param authorization Optional authorization for new external URL
    * @returns Observable<Dataset>
    */
-  updateDataset(
-    id: string,
-    dataset: Dataset,
-    file?: File,
-    externalURL?: string,
-    authorization?: string
-  ): Observable<Dataset> {
+  updateDataset(id: string, dataset: Dataset, file?: File): Observable<Dataset> {
     const formData = new FormData();
     formData.append('dataset', JSON.stringify(dataset));
 
-    // Add file or external URL if provided
     if (file) {
       formData.append('file', file);
-    } else if (externalURL) {
-      formData.append('url', externalURL);
-      if (authorization) {
-        formData.append('authorization', authorization);
-      }
     }
     return this.http
       .put<GenericApiResponse<Dataset>>(this.datasetApiUrl + '/' + id, formData)

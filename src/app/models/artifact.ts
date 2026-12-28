@@ -1,9 +1,8 @@
 export interface Artifact {
   id?: string;
-  artifactType: 'FILE' | 'EXTERNAL';
+  artifactType: 'FILE';
   filename?: string;
   contentType?: string;
-  authorization?: string;
   createdAt?: string;
   modifiedAt?: string;
   created?: string;

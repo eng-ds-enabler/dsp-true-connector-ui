@@ -212,21 +212,13 @@
                   <span class="metadata-label">Type</span>
                   <span class="metadata-value">{{ datasetArtifact.artifactType }}</span>
                 </div>
-                <div class="metadata-item" *ngIf="datasetArtifact.artifactType === 'FILE'">
+                <div class="metadata-item">
                   <span class="metadata-label">Name</span>
                   <span class="metadata-value">{{ datasetArtifact.filename }}</span>
                 </div>
-                <div class="metadata-item" *ngIf="datasetArtifact.artifactType === 'FILE'">
+                <div class="metadata-item">
                   <span class="metadata-label">Content Type</span>
                   <span class="metadata-value">{{ datasetArtifact.contentType }}</span>
-                </div>
-                <div class="metadata-item" *ngIf="datasetArtifact.artifactType === 'EXTERNAL'">
-                  <span class="metadata-label">URL</span>
-                  <span class="metadata-value">{{ datasetArtifact.value }}</span>
-                </div>
-                <div class="metadata-item" *ngIf="datasetArtifact.artifactType === 'EXTERNAL'">
-                  <span class="metadata-label">Authorization</span>
-                  <span class="metadata-value">{{ datasetArtifact.authorization }}</span>
                 </div>
               </div>
             </div>
@@ -423,28 +415,9 @@
                 class="file-info"
               >
                 <div class="artifact-details">
-                  <span>{{
-                    datasetArtifact.artifactType === "EXTERNAL"
-                      ? "External URL:"
-                      : "File Artifact:"
-                  }}</span>
-                  <mat-icon>{{
-                    datasetArtifact.artifactType === "EXTERNAL"
-                      ? "link"
-                      : "description"
-                  }}</mat-icon>
-
-                  <span>
-                    {{
-                      datasetArtifact.artifactType === "EXTERNAL"
-                        ? datasetArtifact.value
-                        : datasetArtifact.filename
-                    }}
-                  </span>
-                  <span *ngIf="datasetArtifact.artifactType === 'EXTERNAL'">
-                    <mat-icon>security</mat-icon
-                    >{{ datasetArtifact.authorization }}</span
-                  >
+                  <span>File Artifact:</span>
+                  <mat-icon>description</mat-icon>
+                  <span>{{ datasetArtifact.filename }}</span>
                   <button mat-icon-button (click)="openArtifactDialog()">
                     <mat-icon>edit</mat-icon>
                   </button>

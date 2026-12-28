@@ -225,11 +225,7 @@ export class DatasetDetailsComponent implements OnDestroy {
           this.directEdit = false;
         } else {
           // Validate artifact requirement for new dataset
-          if (
-            !this.selectedFile &&
-            (!this.datasetArtifact ||
-              this.datasetArtifact.artifactType !== 'EXTERNAL')
-          ) {
+          if (!this.selectedFile) {
             this.snackBarService.openSnackBar(
               'Dataset file is required',
               'OK',
@@ -306,33 +302,6 @@ export class DatasetDetailsComponent implements OnDestroy {
             this.loading = false;
           },
         });
-    } else if (
-      this.datasetArtifact &&
-      this.datasetArtifact.artifactType === 'EXTERNAL'
-    ) {
-      // Use external artifact
-      this.datasetService
-        .createDataset(
-          cleanedData,
-          undefined,
-          this.datasetArtifact.value,
-          this.datasetArtifact.authorization
-        )
-        .subscribe({
-          next: (data) => {
-            console.log('Dataset saved successfully');
-            this.dataset = data;
-            this.datasetArtifact = data.artifact;
-            this.languages = this.extractLanguages(this.dataset.description);
-            this.onLanguageSelected();
-            this.updateForm(this.dataset);
-            this.loading = false;
-          },
-          error: (error) => {
-            console.error('Saving dataset failed:', error);
-            this.loading = false;
-          },
-        });
     } else {
       // No artifact - show error
       this.snackBarService.openSnackBar(
@@ -359,34 +328,6 @@ export class DatasetDetailsComponent implements OnDestroy {
       // Update with new file
       this.datasetService
         .updateDataset(this.dataset['@id']!, cleanedData, this.selectedFile)
-        .subscribe({
-          next: (data) => {
-            console.log('Dataset updated successfully');
-            this.dataset = data;
-            this.datasetArtifact = data.artifact;
-            this.languages = this.extractLanguages(this.dataset.description);
-            this.onLanguageSelected();
-            this.updateForm(this.dataset);
-            this.loading = false;
-          },
-          error: (error) => {
-            console.error('Error updating dataset:', error);
-            this.loading = false;
-          },
-        });
-    } else if (
-      this.datasetArtifact &&
-      this.datasetArtifact.artifactType === 'EXTERNAL'
-    ) {
-      // Update with new external artifact
-      this.datasetService
-        .updateDataset(
-          this.dataset['@id']!,
-          cleanedData,
-          undefined,
-          this.datasetArtifact.value, // Using filename for URL
-          this.datasetArtifact.authorization
-        )
         .subscribe({
           next: (data) => {
             console.log('Dataset updated successfully');
@@ -1283,35 +1224,13 @@ export class DatasetDetailsComponent implements OnDestroy {
   openArtifactDialog(): void {
     const dialogRef = this.dialog.open(ArtifactDialogComponent, {
       width: '600px',
-      data: {
-        artifact: this.updateArtifact ? this.datasetArtifact : undefined,
-      },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       console.log('The dialog was closed', result);
       if (result) {
-        if (result.artifactType === 'FILE') {
-          this.selectedFile = result.file;
-          this.updateArtifact = true;
-        } else if (result.artifactType === 'EXTERNAL') {
-          // For external artifacts
-          this.updateArtifact = true;
-          this.selectedFile = undefined;
-          if (result.authorization !== undefined) {
-            this.datasetArtifact = {
-              artifactType: 'EXTERNAL',
-              value: result.filename,
-              authorization: result.authorization,
-            };
-          } else {
-            console.log('No authorization');
-            this.datasetArtifact = {
-              artifactType: 'EXTERNAL',
-              value: result.filename,
-            };
-          }
-        }
+        this.selectedFile = result.file;
+        this.updateArtifact = true;
         this.evaluateChanges();
       }
     });
